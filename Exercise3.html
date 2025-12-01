@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise 3</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    header, footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column; 
+      padding: 10px;
+    }
+
+    .content {
+      background: #4caf50;
+      color: white;
+      padding: 20px;
+      flex: 1;
+      margin-bottom: 10px;
+    }
+
+    .sidebar {
+      background: #2196f3;
+      color: white;
+      padding: 20px;
+      flex: 1;
+      margin-bottom: 10px;
+    }
+
+    /* Mobile layout (default <600px) */
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+      }
+      .content, .sidebar {
+        width: 100%;
+      }
+    }
+
+    /* Medium screens (600px–900px) */
+    @media (min-width: 600px) and (max-width: 900px) {
+      .container {
+        flex-direction: row;
+        gap: 10px;
+      }
+      .content, .sidebar {
+        flex: 1;
+        margin-bottom: 0;
+      }
+      header, footer {
+        font-size: 20px;
+        padding: 25px;
+      }
+    }
+
+    /* Large screens (≥900px) */
+    @media (min-width: 900px) {
+      .container {
+        flex-direction: row;
+        gap: 15px;
+      }
+      .content {
+        flex: 3; /* content takes more space */
+      }
+      .sidebar {
+        flex: 1; /* sidebar shrinks */
+      }
+      header, footer {
+        font-size: 22px;
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>Responsive Header</header>
+
+  <div class="container">
+    <div class="content">Main Content</div>
+    <div class="sidebar">Sidebar</div>
+  </div>
+
+  <footer>Responsive Footer</footer>
+</body>
+</html>

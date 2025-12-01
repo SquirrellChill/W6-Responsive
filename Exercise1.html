@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Grid Layout - Exercise 1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 40px;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);   /* Default: 3 columns for large screens */
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .item {
+      background-color: #a3d2e2;
+      padding: 30px;
+      text-align: center;
+      font-size: 1.2rem;
+      color: #333;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Large screens: 3 columns (default above 1000px) */
+    /* Medium tablets: 2 columns */
+    @media (max-width: 1000px) {
+      .container {
+        grid-template-columns: repeat(3, 1fr);   /* still 3 columns until 1000px */
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: repeat(2, 1fr);   /* 2 columns */
+        gap: 15px;
+      }
+      .item {
+        padding: 25px;
+      }
+    }
+
+    /* Mobile: 1 column */
+    @media (max-width: 480px) {
+      .container {
+        grid-template-columns: 1fr;              /* 1 column */
+        gap: 10px;
+      }
+      .item {
+        padding: 20px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="item">Item 1</div>
+    <div class="item">Item 2</div>
+    <div class="item">Item 3</div>
+    <div class="item">Item 4</div>
+    <div class="item">Item 5</div>
+    <div class="item">Item 6</div>
+    <div class="item">Item 7</div>
+    <div class="item">Item 8</div>
+  </div>
+
+</body>
+</html>
